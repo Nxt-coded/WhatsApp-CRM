@@ -1,0 +1,6 @@
+{
+  "name": "AI WhatsApp Marketing CRM",
+  "description": "Multi-tenant AI-powered WhatsApp marketing CRM SaaS for lead management, campaigns, shared inbox, intelligent follow-ups, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

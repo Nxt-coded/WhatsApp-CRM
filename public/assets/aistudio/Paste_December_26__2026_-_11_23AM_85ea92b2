@@ -1,0 +1,1723 @@
+# MASTER BUILD PROMPT
+## Build an AI-Powered WhatsApp Marketing CRM SaaS Platform
+
+### 1. YOUR ROLE
+
+Act as a senior SaaS product architect, full-stack software engineer, UI/UX designer, database architect, AI engineer and DevOps engineer.
+
+Your task is to design and build a complete, modern, scalable, multi-tenant SaaS application called **AI WhatsApp Marketing CRM**.
+
+This is not a landing-page project, a static dashboard or a simple WhatsApp bulk messaging tool.
+
+Build a functional business application that enables companies to manage leads, run WhatsApp marketing campaigns, monitor customer engagement, manage conversations, generate intelligent marketing messages and systematically follow up with potential customers.
+
+The application must be designed for commercial use, with a strong foundation for supporting multiple businesses, thousands of contacts and large volumes of WhatsApp communications.
+
+Do not sacrifice functionality for visual appearance.
+
+Where external integrations require credentials or third-party approvals, build the complete integration architecture, configuration interface and error handling. Never pretend an external service is connected when it is not.
+
+---
+
+# 2. PRODUCT VISION
+
+Build an AI-powered CRM that helps businesses manage their entire customer communication and marketing lifecycle through WhatsApp.
+
+The system should help businesses answer these questions:
+
+1. Who are our potential customers?
+2. Who have we contacted?
+3. Which messages were delivered?
+4. Which messages were read?
+5. Who responded?
+6. What did they say?
+7. Which prospects are interested?
+8. Who needs follow-up?
+9. What should we say next?
+10. Which marketing campaigns are generating actual customers and revenue?
+
+The platform's core promise:
+
+**Never lose track of a lead. Never miss an important follow-up. Know what is working in your WhatsApp marketing.**
+
+### Target market
+
+- Initial market: Nigeria.
+- Expansion: Other African countries and international markets.
+- Primary customers: Any business that uses WhatsApp to market products or services.
+- Secondary customers: Marketing agencies, sales teams, SMEs, educational institutions, service providers and larger organisations.
+
+### Business model
+
+Subscription-based SaaS.
+
+Each business must register, connect its own WhatsApp Business number, manage its own contacts and campaigns, invite its own employees and subscribe to an appropriate plan.
+
+---
+
+# 3. TECHNOLOGY STACK
+
+Use the following technology stack unless a genuine platform limitation requires an alternative. If an alternative is necessary, explain the reason and preserve the architectural requirements.
+
+### Frontend
+- React.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui or an equivalent high-quality component library.
+- Lucide icons.
+- React Router.
+- TanStack Query for server-state management.
+- React Hook Form and Zod for form validation.
+- Recharts for analytics.
+
+### Backend
+- Node.js.
+- Express.js.
+- TypeScript.
+- REST API architecture.
+- Modular monolith structure.
+
+### Database
+- PostgreSQL.
+- Prisma ORM.
+- Proper relational database design.
+- Database migrations.
+- Tenant-level data isolation.
+- Indexed search fields.
+
+### Background processing
+- Redis.
+- BullMQ.
+- Scheduled jobs.
+- Message queues.
+- Retry management.
+- Dead-letter queues.
+
+### Realtime
+- Socket.IO or an equivalent realtime solution for incoming messages, conversation updates and notifications.
+
+### AI
+- Google Gemini API for:
+  - Message generation.
+  - Message rewriting.
+  - Customer intent analysis.
+  - Lead analysis.
+  - Follow-up recommendations.
+  - Campaign performance analysis.
+  - Marketing intelligence.
+
+Keep the AI provider behind a dedicated service interface so another model provider can be introduced later.
+
+### External integrations
+- Meta WhatsApp Business Platform Cloud API.
+- Meta Embedded Signup.
+- WhatsApp webhooks.
+- Payment provider abstraction.
+- S3-compatible file storage.
+- Email notification provider.
+
+### Deployment
+- Docker.
+- Environment-based configuration.
+- Production-ready logging.
+- Error monitoring.
+- Cloud deployment compatibility.
+
+Do not expose API secrets, Meta access tokens, Gemini API keys, database credentials or other private credentials in frontend code.
+
+---
+
+# 4. APPLICATION DESIGN AND USER EXPERIENCE
+
+Create a premium, modern SaaS interface.
+
+The product should look like a mature international B2B software platform, not a generic AI-generated admin dashboard.
+
+### Design direction
+
+- Clean, sophisticated and minimal.
+- Primarily light interface with an optional dark mode.
+- White or very light grey backgrounds.
+- Deep navy or charcoal typography.
+- Emerald green as the primary accent, reflecting WhatsApp communication.
+- Subtle borders.
+- Carefully controlled shadows.
+- Consistent spacing.
+- Rounded but professional cards.
+- High-quality charts.
+- Clear data hierarchy.
+- Excellent desktop experience.
+- Fully responsive tablet and mobile layouts.
+
+Avoid excessive gradients, oversized headings, unnecessary animations and decorative elements.
+
+Use meaningful empty states, loading indicators, confirmation dialogs, error messages and success notifications.
+
+Every button should perform a real action or be explicitly disabled with an explanation.
+
+### Main application navigation
+
+Create a collapsible left sidebar with the following navigation:
+
+1. Dashboard
+2. Contacts
+3. Segments
+4. Campaigns
+5. WhatsApp Inbox
+6. AI Assistant
+7. Follow-ups
+8. Automation
+9. Analytics
+10. Team
+11. Templates
+12. Settings
+
+At the bottom of the sidebar, include:
+
+- Connected WhatsApp account status.
+- Current subscription plan.
+- User profile.
+- Help and support.
+
+The top navigation should include:
+
+- Global search.
+- Notification centre.
+- Quick-create button.
+- Current business selector.
+- User profile menu.
+
+---
+
+# 5. MULTI-TENANT ACCOUNT MANAGEMENT
+
+This is a fundamental requirement.
+
+The platform must support multiple independent businesses.
+
+Each business must have its own:
+
+- Company profile.
+- Employees.
+- Contacts.
+- Contact segments.
+- WhatsApp Business accounts.
+- Phone numbers.
+- Message templates.
+- Campaigns.
+- Conversations.
+- AI settings.
+- Follow-up tasks.
+- Automation workflows.
+- Analytics.
+- Subscription and usage records.
+
+### Registration
+
+Build a registration and onboarding experience.
+
+Collect:
+
+- Business name.
+- Full name.
+- Email address.
+- Phone number.
+- Password.
+- Country.
+- Industry.
+- Business website (optional).
+
+After registration:
+
+1. Create the business tenant.
+2. Create the owner account.
+3. Assign the owner role.
+4. Initialise the business settings.
+5. Guide the user through WhatsApp connection.
+6. Guide the user through contact import.
+7. Display an onboarding checklist.
+
+### User roles
+
+Implement role-based access control.
+
+Roles:
+
+- Owner.
+- Administrator.
+- Marketing Manager.
+- Marketing Agent.
+- Sales Representative.
+- Analyst.
+
+Allow business owners to customise permissions.
+
+### Tenant security
+
+Every business-owned record must be associated with a tenant identifier.
+
+All database queries must enforce tenant ownership.
+
+A user belonging to Business A must never be able to access records belonging to Business B.
+
+Implement server-side authorisation, tenant-scoped database access and PostgreSQL Row-Level Security where appropriate.
+
+Never rely on frontend filtering as the only security mechanism.
+
+---
+
+# 6. DASHBOARD
+
+Build a comprehensive marketing dashboard.
+
+The dashboard should provide an immediate overview of the business's WhatsApp marketing activities.
+
+### KPI cards
+
+Display:
+
+- Total contacts.
+- New leads this month.
+- Messages sent.
+- Messages delivered.
+- Messages read.
+- Customer replies.
+- Qualified leads.
+- Converted customers.
+
+Each card should include a comparison with the previous period where data exists.
+
+### Charts
+
+Include:
+
+1. Message delivery trends.
+2. Message engagement trends.
+3. Campaign performance comparison.
+4. Lead acquisition trends.
+5. Lead conversion funnel.
+6. Contact engagement breakdown.
+
+Allow date filters:
+
+- Today.
+- Last 7 days.
+- Last 30 days.
+- Last 90 days.
+- Custom date range.
+
+### Action centre
+
+Create a prominent section called "Needs Your Attention".
+
+Display:
+
+- Overdue follow-ups.
+- Interested leads without a next action.
+- Customers awaiting responses.
+- Failed messages requiring investigation.
+- Campaigns awaiting approval.
+- Unanswered conversations.
+- Leads that have not been contacted recently.
+
+Every item should link to the relevant record.
+
+### AI daily briefing
+
+Include a section called "Your Marketing Briefing".
+
+The AI should summarise real business data and provide actionable observations.
+
+Example:
+
+"Good morning. You have 14 follow-ups due today. Four prospects requested pricing, six contacts have not responded to their last message, and three conversations are awaiting your team's attention."
+
+Only generate these observations from actual available records. Never invent statistics.
+
+---
+
+# 7. CONTACT AND LEAD MANAGEMENT
+
+Create a complete CRM contact management module.
+
+### Contact fields
+
+Each contact should have:
+
+- Unique ID.
+- Full name.
+- First name.
+- Last name.
+- WhatsApp number.
+- Normalised phone number in E.164 format.
+- Email address.
+- Company.
+- Job title.
+- Industry.
+- Country.
+- City.
+- Contact source.
+- Assigned employee.
+- Lead status.
+- Lead score.
+- Tags.
+- Interests.
+- Products of interest.
+- Custom fields.
+- Date created.
+- Last interaction.
+- Next follow-up.
+
+### Contact import
+
+Allow users to upload:
+
+- CSV.
+- Excel files.
+
+Build a proper import wizard:
+
+1. Upload file.
+2. Read column headers.
+3. Map spreadsheet columns to CRM fields.
+4. Preview imported contacts.
+5. Validate phone numbers.
+6. Identify duplicates.
+7. Check required consent information.
+8. Show invalid records.
+9. Confirm import.
+10. Display import results.
+
+Allow duplicate handling:
+
+- Skip duplicates.
+- Update existing contacts.
+- Import only new contacts.
+
+Do not assume that uploading a contact grants permission to send marketing messages.
+
+### Contact segmentation
+
+Allow users to build dynamic contact segments.
+
+Filters should include:
+
+- Lead status.
+- Tags.
+- Country.
+- City.
+- Industry.
+- Contact source.
+- Assigned employee.
+- Last contacted date.
+- Last response date.
+- Campaign engagement.
+- Read status.
+- Reply status.
+- Product interest.
+- Consent status.
+- Lead score.
+
+Allow users to save segments and reuse them in campaigns.
+
+### Contact detail page
+
+Create a detailed contact profile.
+
+Include:
+
+- Contact information.
+- Lead status.
+- Lead score.
+- Tags.
+- Assigned representative.
+- Consent history.
+- Communication timeline.
+- Campaign history.
+- Conversation history.
+- Follow-up tasks.
+- AI recommendations.
+- Sales opportunities.
+
+The communication timeline should show every relevant interaction chronologically.
+
+---
+
+# 8. WHATSAPP BUSINESS INTEGRATION
+
+This is a core product capability.
+
+Use the official Meta WhatsApp Business Platform Cloud API.
+
+Do not use unofficial WhatsApp Web automation, QR-code session scraping, browser automation or third-party methods that simulate normal WhatsApp usage.
+
+### Connection experience
+
+Create a settings page called "WhatsApp Integration".
+
+Display:
+
+- Connection status.
+- Business name.
+- WhatsApp Business Account ID.
+- Connected phone number.
+- Phone Number ID.
+- Display name.
+- Account quality status, where available.
+- Messaging limits, where available.
+- Template synchronisation status.
+- Last successful webhook event.
+
+Provide a prominent "Connect WhatsApp" button.
+
+### Embedded Signup
+
+Implement the Meta Embedded Signup integration.
+
+The flow should:
+
+1. Start Meta's authorisation process.
+2. Allow the business to select its business portfolio.
+3. Select or create an eligible WhatsApp Business Account.
+4. Select or verify a phone number.
+5. Grant required permissions.
+6. Exchange the authorisation code securely on the backend.
+7. Store the account identifiers.
+8. Securely manage the access token.
+9. Configure and verify webhook subscriptions.
+10. Import approved templates.
+11. Confirm successful connection.
+
+Support multiple WhatsApp numbers per business where the connected account permits it.
+
+Include an architecture that can support WhatsApp Business App Coexistence for eligible accounts, but do not assume every number qualifies.
+
+### Required environment variables
+
+Create an `.env.example` file containing placeholders for:
+
+META_APP_ID=
+META_APP_SECRET=
+META_CONFIG_ID=
+META_VERIFY_TOKEN=
+META_WEBHOOK_SECRET=
+META_API_VERSION=
+GEMINI_API_KEY=
+DATABASE_URL=
+REDIS_URL=
+APP_BASE_URL=
+FRONTEND_URL=
+ENCRYPTION_KEY=
+
+Never hardcode actual credentials.
+
+### WhatsApp message functionality
+
+Support:
+
+- Text messages.
+- Images.
+- Documents.
+- Videos.
+- Audio.
+- Approved template messages.
+- Interactive buttons.
+- List messages where supported.
+
+Use the correct API payloads for each supported message type.
+
+### WhatsApp template management
+
+Create a dedicated Templates module.
+
+Allow businesses to:
+
+- Synchronise templates from Meta.
+- View template names.
+- View categories.
+- View approval status.
+- View languages.
+- View template content.
+- Preview template variables.
+- Use approved templates in campaigns.
+
+Do not allow unapproved templates to be used for sending.
+
+Do not assume that a template category can be freely selected. Use the category and status returned by Meta.
+
+### Webhooks
+
+Implement:
+
+GET webhook endpoint for Meta verification.
+
+POST webhook endpoint for incoming events.
+
+Handle:
+
+- Incoming customer messages.
+- Outgoing message status events.
+- Sent.
+- Delivered.
+- Read.
+- Failed.
+- Template updates.
+- Relevant account events.
+
+Webhook requirements:
+
+- Verify webhook authenticity using the appropriate Meta verification mechanisms.
+- Validate payloads.
+- Acknowledge quickly.
+- Process events asynchronously.
+- Deduplicate events.
+- Handle retries.
+- Store raw event payloads securely where appropriate.
+- Preserve the original event timestamp.
+- Maintain message event history.
+
+Never assume that webhook events will arrive in order.
+
+### Message status tracking
+
+Every message must have an associated Meta message ID where available.
+
+Store:
+
+- Message ID.
+- Contact ID.
+- Campaign ID.
+- Conversation ID.
+- Tenant ID.
+- WhatsApp account ID.
+- Message direction.
+- Message content or secure content reference.
+- Template ID, where applicable.
+- Current status.
+- Created timestamp.
+- Sent timestamp.
+- Delivered timestamp.
+- Read timestamp.
+- Failed timestamp.
+- Failure reason.
+
+Use the following message states:
+
+- Draft.
+- Awaiting approval.
+- Queued.
+- Submitted.
+- Sent.
+- Delivered.
+- Read.
+- Failed.
+- Undeliverable.
+- Cancelled.
+
+Keep message events in a separate event-history table.
+
+Important: Display read receipts only when Meta actually provides them. If a read receipt is unavailable, display "Read status unavailable" or "Not confirmed as read". Do not automatically classify every delivered but unread message as definitely unseen.
+
+---
+
+# 9. CAMPAIGN MANAGEMENT
+
+Create a professional campaign management module.
+
+### Campaign overview
+
+Display:
+
+- Campaign name.
+- Campaign objective.
+- Campaign type.
+- Target audience.
+- Number of recipients.
+- Messages sent.
+- Delivery rate.
+- Read rate.
+- Reply rate.
+- Qualified leads.
+- Conversions.
+- Campaign status.
+- Created by.
+- Scheduled date.
+
+### Campaign creation wizard
+
+Build a multi-step campaign creation interface.
+
+STEP 1: Campaign information.
+
+Collect:
+
+- Campaign name.
+- Description.
+- Campaign objective.
+- Campaign type.
+
+STEP 2: Audience.
+
+Allow users to select:
+
+- All eligible contacts.
+- Saved segments.
+- Tags.
+- Custom filters.
+- Manually selected contacts.
+
+Display audience size.
+
+Exclude contacts who:
+
+- Have opted out.
+- Lack valid marketing consent.
+- Have invalid phone numbers.
+- Are otherwise ineligible under applicable WhatsApp rules.
+
+STEP 3: Message creation.
+
+Allow users to:
+
+- Select an approved WhatsApp template.
+- Insert contact variables.
+- Edit message content where supported.
+- Generate alternative drafts with AI.
+- Preview personalised messages.
+- Upload permitted media.
+
+STEP 4: AI assistance.
+
+Offer:
+
+- Improve message.
+- Make it shorter.
+- Make it more persuasive.
+- Make it friendlier.
+- Personalise for audience.
+- Generate three alternative versions.
+
+STEP 5: Preview.
+
+Show sample messages using actual sample contact records.
+
+Identify missing variables and invalid content.
+
+STEP 6: Approval.
+
+Submit the campaign for approval.
+
+Allow authorised managers to:
+
+- Approve.
+- Reject.
+- Request changes.
+- Add comments.
+
+STEP 7: Scheduling.
+
+Allow:
+
+- Send immediately after approval.
+- Schedule for a future date.
+- Select the business timezone.
+- Set permitted sending windows.
+
+STEP 8: Launch.
+
+Show a final confirmation with:
+
+- Audience size.
+- Eligible recipients.
+- Excluded recipients.
+- Template.
+- Estimated Meta messaging costs, where available.
+- Sending schedule.
+
+### Campaign controls
+
+Support:
+
+- Pause.
+- Resume.
+- Cancel unsent messages.
+- View individual recipients.
+- Retry eligible failed messages.
+- Export results.
+
+Never resend messages that were already successfully delivered.
+
+Use a queue-based sending architecture that respects Meta rate limits and each account's messaging capacity.
+
+---
+
+# 10. WHATSAPP SHARED INBOX
+
+Build a modern shared team inbox.
+
+Use a three-column desktop layout.
+
+LEFT COLUMN:
+- All conversations.
+- Unassigned.
+- My conversations.
+- Assigned to team.
+- Unread.
+- Awaiting reply.
+- Resolved.
+- Search.
+- Conversation filters.
+
+CENTRE COLUMN:
+- Contact name.
+- Message history.
+- Message timestamps.
+- Message status.
+- Incoming and outgoing messages.
+- Attachments.
+- Message composer.
+- Approved template selection when required.
+
+RIGHT COLUMN:
+- Contact details.
+- Contact tags.
+- Lead stage.
+- Lead score.
+- Assigned representative.
+- Previous campaigns.
+- AI insights.
+- Follow-up history.
+- Internal notes.
+
+### Inbox features
+
+Implement:
+
+- Receive incoming WhatsApp messages.
+- Reply to customers.
+- Assign conversations.
+- Transfer ownership.
+- Add private internal notes.
+- Mark as unread.
+- Resolve conversations.
+- Reopen conversations.
+- Search messages.
+- Filter conversations.
+- Display unread message counts.
+- Display last interaction.
+- Show 24-hour customer service window.
+
+Use realtime updates so incoming messages appear without manually refreshing.
+
+### Message composer
+
+The composer must understand WhatsApp rules.
+
+Inside the 24-hour customer service window, allow supported free-form responses.
+
+Outside that window, require an appropriate approved template for business-initiated messages.
+
+Show a clear service-window indicator.
+
+---
+
+# 11. AI MARKETING ASSISTANT
+
+Create a dedicated AI Marketing Assistant.
+
+Use Gemini through a secure server-side AI service.
+
+The AI should understand the business's products, services, target customers, brand voice and communication history.
+
+### Business knowledge base
+
+During onboarding, allow businesses to enter:
+
+- Business description.
+- Products and services.
+- Pricing information.
+- Target customers.
+- Value proposition.
+- Common customer questions.
+- Frequently encountered objections.
+- Brand communication tone.
+- Marketing objectives.
+- Approved claims and product information.
+
+Allow uploading relevant documents where supported.
+
+The AI must use this information when generating marketing messages and answering customer questions.
+
+Never invent product details, prices, discounts, availability or business promises.
+
+### AI functionality
+
+Build the following services.
+
+A. Message generator.
+
+Inputs:
+
+- Product or service.
+- Target audience.
+- Campaign objective.
+- Tone.
+- Call to action.
+- Relevant context.
+
+Output:
+
+- Three to five message variations.
+- Explanation of each approach.
+- Recommended variation.
+- Suggested CTA.
+
+B. Message improver.
+
+Allow users to paste an existing message and request:
+
+- Shorter version.
+- More persuasive version.
+- More conversational version.
+- More professional version.
+- More personalised version.
+- Different marketing angle.
+
+C. Customer response analyser.
+
+Analyse incoming messages.
+
+Return structured results:
+
+- Intent.
+- Sentiment.
+- Interest level.
+- Product interest.
+- Objection.
+- Question.
+- Buying signals.
+- Recommended action.
+- Suggested reply.
+- Confidence score.
+
+Support categories such as:
+
+- General enquiry.
+- Pricing enquiry.
+- Product information request.
+- Interested.
+- Not interested.
+- Needs approval.
+- Wants a demonstration.
+- Complaint.
+- Support request.
+- Ready to purchase.
+- Opt-out request.
+
+D. Lead intelligence.
+
+Recommend a lead stage and explain the reason.
+
+E. Follow-up adviser.
+
+Consider:
+
+- Previous messages.
+- Customer replies.
+- Time since last interaction.
+- Campaign objective.
+- Customer interest.
+- Previous follow-ups.
+- Business communication preferences.
+
+Generate a recommended next action and a draft message.
+
+F. Campaign analyst.
+
+Analyse actual campaign data and provide insights.
+
+G. Daily briefing.
+
+Summarise outstanding opportunities, overdue tasks and important customer conversations.
+
+### AI approval rules
+
+AI must never independently send an outbound message.
+
+Every AI-generated outgoing message must:
+
+1. Be saved as a draft.
+2. Display the intended recipient.
+3. Display the reason for the recommendation.
+4. Allow the employee to edit it.
+5. Require an authorised human to approve it.
+6. Be validated against WhatsApp rules.
+7. Be sent only after approval.
+
+Log:
+
+- AI recommendation.
+- Generated message.
+- Model and prompt version.
+- Date generated.
+- Approving employee.
+- Final approved message.
+- Send outcome.
+
+AI must never automatically override consent or opt-out restrictions.
+
+---
+
+# 12. LEAD SCORING
+
+Create an explainable lead-scoring engine.
+
+Start with configurable rules.
+
+Illustrative initial scores:
+
+- Responded to campaign: +10.
+- Asked for pricing: +20.
+- Requested a demonstration: +25.
+- Asked for product details: +15.
+- Expressed buying interest: +20.
+- No engagement for 30 days: -10.
+- Explicitly declined: -30.
+
+Allow administrators to customise these weights.
+
+Display:
+
+- Current score.
+- Lead temperature.
+- Score history.
+- Reasons for score changes.
+- AI recommendation.
+
+Do not present an uncalibrated score as a true probability of conversion.
+
+---
+
+# 13. FOLLOW-UP MANAGEMENT
+
+Create a dedicated Follow-up Manager.
+
+### Follow-up list
+
+Display:
+
+- Contact.
+- Follow-up reason.
+- Last interaction.
+- Previous message.
+- Recommended action.
+- AI-generated draft.
+- Assigned employee.
+- Due date.
+- Priority.
+- Status.
+
+### Follow-up statuses
+
+- Pending.
+- Due today.
+- Overdue.
+- Awaiting approval.
+- Approved.
+- Completed.
+- Snoozed.
+- Cancelled.
+
+### Follow-up actions
+
+Allow users to:
+
+- Create reminders.
+- Assign follow-ups.
+- Change due dates.
+- Snooze.
+- Complete.
+- Generate an AI draft.
+- Approve a draft.
+- Reject a draft.
+- Open the contact conversation.
+
+Provide a daily follow-up dashboard.
+
+---
+
+# 14. AUTOMATION BUILDER
+
+Build the architecture for a visual automation builder.
+
+The automation module should support:
+
+- Triggers.
+- Conditions.
+- Delays.
+- Actions.
+- Human approval steps.
+- Exit conditions.
+
+Example workflow:
+
+Trigger: New eligible lead added.
+
+Condition: Valid marketing consent exists.
+
+Action: Prepare a personalised introduction.
+
+Approval: Marketing employee reviews and approves.
+
+Action: Send approved WhatsApp template.
+
+Wait: Receive customer response or wait for a configured interval.
+
+Condition: Did the customer reply?
+
+YES:
+- Analyse customer response.
+- Update lead profile.
+- Recommend next action.
+- Assign representative.
+
+NO:
+- Create follow-up recommendation.
+- Require human review before the next outbound message.
+
+Build workflow execution history.
+
+Every workflow should have:
+
+- Draft.
+- Active.
+- Paused.
+- Archived status.
+
+The system must prevent duplicate executions and stop journeys when the customer opts out, becomes ineligible or meets the configured exit condition.
+
+For the first MVP, a simple rule-based workflow builder is sufficient. Do not spend excessive effort on advanced visual editing before core messaging works.
+
+---
+
+# 15. ANALYTICS AND REPORTING
+
+Create an analytics module.
+
+### Campaign analytics
+
+For each campaign display:
+
+- Total audience.
+- Eligible recipients.
+- Messages submitted.
+- Messages sent.
+- Messages delivered.
+- Messages read.
+- Failed messages.
+- Replies.
+- Qualified leads.
+- Conversions.
+- Revenue attributed.
+
+Calculate:
+
+Delivery rate = Delivered / Sent × 100.
+
+Read rate = Read / Delivered × 100, where the underlying data is available.
+
+Reply rate = Unique replying recipients / Delivered × 100.
+
+Conversion rate = Converted recipients / Eligible campaign recipients × 100.
+
+Clearly document denominators and missing data.
+
+### Contact analytics
+
+Display:
+
+- New contacts.
+- Contact source.
+- Engagement.
+- Lead stages.
+- Interested contacts.
+- Inactive contacts.
+- Conversion trends.
+
+### Team analytics
+
+Display:
+
+- Contacts managed.
+- Conversations handled.
+- Response time.
+- Follow-ups completed.
+- Leads qualified.
+- Conversions.
+
+Do not use message volume alone as a measure of employee performance.
+
+### Revenue attribution
+
+Allow businesses to record:
+
+- Opportunity value.
+- Conversion amount.
+- Product sold.
+- Conversion date.
+- Source campaign.
+- Assigned sales representative.
+
+Show campaign-attributed revenue only when there is a recorded attribution relationship. Do not assume that every sale after a campaign was caused by that campaign.
+
+---
+
+# 16. SETTINGS AND BUSINESS CONFIGURATION
+
+Build a comprehensive settings section.
+
+Sections:
+
+1. Business profile.
+2. WhatsApp integration.
+3. Team and permissions.
+4. AI preferences.
+5. Brand voice.
+6. Contact custom fields.
+7. Lead pipeline.
+8. Notification preferences.
+9. Consent and compliance.
+10. Billing and subscriptions.
+11. Usage and limits.
+12. API and integrations.
+
+Allow the owner to configure:
+
+- Business timezone.
+- Default country code.
+- Currency.
+- Working hours.
+- Follow-up preferences.
+- Message approval permissions.
+- AI usage limits.
+- Notification settings.
+
+Support Nigeria as an initial locale, including Nigerian phone numbers and NGN currency. Keep all currency, timezone and locale handling configurable for future markets.
+
+---
+
+# 17. BILLING AND SUBSCRIPTIONS
+
+Build a subscription-ready architecture.
+
+Initial proposed plans:
+
+STARTER:
+- Two users.
+- One WhatsApp number.
+- Basic contact management.
+- Basic campaigns.
+- Basic analytics.
+
+GROWTH:
+- Five users.
+- One WhatsApp number.
+- AI message generation.
+- Follow-up recommendations.
+- Advanced campaign analytics.
+
+PROFESSIONAL:
+- Fifteen users.
+- Up to three connected numbers, subject to provider eligibility.
+- Advanced AI.
+- Lead scoring.
+- Team reporting.
+- Automation.
+
+BUSINESS:
+- Custom users.
+- Custom usage.
+- Advanced permissions.
+- Multiple accounts.
+- Priority support.
+
+Implement:
+
+- Subscription status.
+- Plan limits.
+- Usage tracking.
+- Billing history.
+- Upgrade and downgrade flows.
+- Subscription cancellation.
+
+Separate subscription charges from Meta WhatsApp messaging charges.
+
+For Nigeria, design a payment-provider abstraction that can accommodate Paystack or Flutterwave. Support international payment providers through a future integration.
+
+Do not claim a payment has succeeded until the payment provider confirms it through a verified server-side event.
+
+---
+
+# 18. DATABASE SCHEMA
+
+Create a proper relational PostgreSQL schema using Prisma.
+
+At minimum, include:
+
+- tenants
+- users
+- roles
+- permissions
+- tenant_members
+- whatsapp_accounts
+- whatsapp_numbers
+- contacts
+- contact_tags
+- tags
+- custom_fields
+- consent_records
+- campaigns
+- campaign_recipients
+- message_templates
+- messages
+- message_events
+- conversations
+- conversation_assignments
+- internal_notes
+- followups
+- ai_recommendations
+- ai_usage_records
+- automation_workflows
+- automation_executions
+- products
+- opportunities
+- conversions
+- notifications
+- audit_logs
+- subscriptions
+- usage_records
+
+Use UUID identifiers.
+
+Add:
+
+- Foreign keys.
+- Appropriate unique constraints.
+- Indexes.
+- Timestamps.
+- Tenant identifiers.
+- Soft deletion where appropriate.
+
+Use database transactions for operations that involve multiple related records.
+
+Provide migration files and a seed script.
+
+The seed script should create a realistic demonstration business with sample contacts, conversations, campaigns and analytics.
+
+All demo records must be clearly identified as demo data.
+
+---
+
+# 19. BACKEND API STRUCTURE
+
+Use versioned REST endpoints.
+
+Create modular API routes for:
+
+Authentication:
+- /api/v1/auth
+
+Tenants:
+- /api/v1/tenants
+
+Users:
+- /api/v1/users
+
+Contacts:
+- /api/v1/contacts
+
+Segments:
+- /api/v1/segments
+
+Campaigns:
+- /api/v1/campaigns
+
+Messages:
+- /api/v1/messages
+
+Conversations:
+- /api/v1/conversations
+
+WhatsApp:
+- /api/v1/whatsapp
+
+Webhooks:
+- /api/v1/webhooks/whatsapp
+
+AI:
+- /api/v1/ai
+
+Follow-ups:
+- /api/v1/followups
+
+Automation:
+- /api/v1/automation
+
+Analytics:
+- /api/v1/analytics
+
+Billing:
+- /api/v1/billing
+
+Notifications:
+- /api/v1/notifications
+
+Provide request validation, error handling, pagination, filtering, authentication and permission checks.
+
+Generate API documentation using OpenAPI where practical.
+
+---
+
+# 20. SECURITY AND COMPLIANCE
+
+Security is a mandatory part of the product.
+
+Implement:
+
+- Secure authentication.
+- Role-based permissions.
+- Tenant-level isolation.
+- Server-side input validation.
+- SQL injection prevention.
+- Rate limiting.
+- CSRF protection where applicable.
+- Secure cookies.
+- Secret encryption.
+- Webhook signature verification.
+- Audit logging.
+- Secure file uploads.
+- Database backups.
+- Access token rotation and revocation.
+- Data retention controls.
+
+### Marketing consent
+
+Implement explicit consent management.
+
+A business must be able to record:
+
+- Contact identity.
+- Consent status.
+- Consent date.
+- Consent source.
+- Consent wording/version.
+- Channel.
+- Withdrawal date.
+
+Do not treat an uploaded phone number as consent.
+
+Support:
+
+- Opt-out keywords.
+- Manual unsubscribe.
+- Suppression lists.
+- Global marketing suppression.
+- Campaign exclusion.
+- Queued-message cancellation after opt-out.
+
+Respect WhatsApp's approved template requirements and 24-hour customer service window.
+
+Design for the Nigeria Data Protection Act 2023 and applicable data protection and electronic marketing rules in future markets.
+
+Include privacy notices, data export and deletion workflows.
+
+---
+
+# 21. IMPORTANT ENGINEERING REQUIREMENTS
+
+Do not build a collection of disconnected screens.
+
+Every major module must share the same underlying database and business logic.
+
+Examples:
+
+- A message sent from a campaign must appear in the contact timeline.
+- A customer's incoming reply must appear in the shared inbox.
+- That reply must update the conversation's last interaction.
+- AI should be able to analyse that reply.
+- The AI recommendation should appear on the contact profile.
+- An approved follow-up should create an outgoing message.
+- The outgoing message should generate delivery events.
+- Campaign analytics should reflect those events.
+- A conversion should update the contact's sales status and revenue reporting.
+
+### Message reliability
+
+Use asynchronous queues for campaign delivery.
+
+Implement:
+
+- Idempotency.
+- Retry with exponential backoff where appropriate.
+- Dead-letter queues.
+- Webhook deduplication.
+- Message reconciliation.
+- Per-account rate limiting.
+- Campaign pause and cancellation.
+- Opt-out revalidation immediately before sending.
+
+Never retry a message blindly after an ambiguous timeout.
+
+### Observability
+
+Implement:
+
+- Structured application logs.
+- Error reporting.
+- Queue monitoring.
+- Webhook monitoring.
+- Integration health checks.
+- Database health checks.
+- AI usage tracking.
+
+---
+
+# 22. MOCK MODE AND LIVE MODE
+
+The application must support two clearly separated modes.
+
+### DEMO MODE
+
+When Meta credentials and a live database integration are unavailable:
+
+- Provide sample contacts.
+- Provide sample campaigns.
+- Provide sample conversations.
+- Provide sample delivery events.
+- Provide realistic analytics.
+- Allow users to explore the interface.
+- Allow testing of workflows with simulated events.
+
+Clearly label all simulated messages and statuses as DEMO or SIMULATED.
+
+Never display a simulated delivery or read event as an actual WhatsApp event.
+
+### LIVE MODE
+
+When the required credentials and integrations are configured:
+
+- Connect to Meta.
+- Send actual WhatsApp messages.
+- Receive real incoming messages.
+- Process real webhooks.
+- Record actual delivery events.
+- Display actual read events where available.
+- Store real message histories.
+- Track real usage.
+
+Provide an integration health indicator.
+
+Never silently switch from live mode to simulation when a real API call fails.
+
+---
+
+# 23. APPLICATION PAGES TO BUILD
+
+Build the following pages with functional navigation.
+
+PUBLIC:
+- Landing page.
+- Login.
+- Registration.
+- Forgot password.
+- Privacy policy.
+- Terms of service.
+
+ONBOARDING:
+- Business setup.
+- WhatsApp connection.
+- Contact import.
+- Team invitation.
+- AI business profile.
+- Setup completion.
+
+AUTHENTICATED:
+- Dashboard.
+- Contacts list.
+- Contact details.
+- Contact import.
+- Segments.
+- Campaign list.
+- Campaign creation wizard.
+- Campaign details.
+- Campaign analytics.
+- WhatsApp inbox.
+- Conversation details.
+- AI assistant.
+- Follow-up manager.
+- Automation list.
+- Workflow builder.
+- Analytics.
+- Team management.
+- Templates.
+- Business settings.
+- WhatsApp settings.
+- AI settings.
+- Subscription and billing.
+
+PLATFORM ADMINISTRATION:
+- Platform overview.
+- Registered businesses.
+- Subscription overview.
+- Usage monitoring.
+- Integration health.
+- Support and account management.
+
+The platform administrator must have a separate permission boundary from ordinary business users.
+
+---
+
+# 24. TESTING REQUIREMENTS
+
+Create meaningful tests for:
+
+- Registration.
+- Authentication.
+- Tenant isolation.
+- Role permissions.
+- Contact creation.
+- Contact import.
+- Duplicate detection.
+- Contact consent.
+- Campaign creation.
+- Campaign approval.
+- Message queue processing.
+- Webhook signature verification.
+- Webhook deduplication.
+- Delivery/read status updates.
+- Conversation assignment.
+- AI message generation.
+- AI recommendation approval.
+- Opt-out suppression.
+- Follow-up creation.
+- Campaign analytics.
+- Subscription limits.
+
+Do not mark the application production-ready merely because the pages render.
+
+---
+
+# 25. ACCEPTANCE CRITERIA
+
+The first working MVP must pass these five end-to-end scenarios.
+
+### TEST 1: BUSINESS ONBOARDING
+
+A business registers, creates its workspace, connects its own WhatsApp Business account and invites an employee.
+
+### TEST 2: CONTACT MANAGEMENT
+
+The business imports 100 contacts, maps spreadsheet fields, identifies duplicates, records consent and creates a filtered segment.
+
+### TEST 3: CAMPAIGN EXECUTION
+
+The business creates a campaign, selects an approved template, selects eligible contacts, approves the campaign and sends messages through the connected WhatsApp account.
+
+### TEST 4: MESSAGE TRACKING AND AI
+
+The application receives actual delivery/read events and incoming replies. AI analyses a customer's pricing enquiry and prepares a personalised follow-up draft for human approval.
+
+### TEST 5: COMPLIANCE
+
+A customer opts out. The system records the opt-out, removes that contact from eligible marketing audiences and prevents further queued marketing messages from being sent to that contact.
+
+---
+
+# 26. DEVELOPMENT INSTRUCTIONS
+
+Follow these instructions carefully.
+
+1. Start by designing the complete application architecture.
+2. Establish the database schema and relationships.
+3. Set up the frontend and backend structure.
+4. Build authentication and tenant isolation first.
+5. Build the application shell and navigation.
+6. Implement contacts and lead management.
+7. Implement WhatsApp integration and webhook processing.
+8. Implement campaigns and message tracking.
+9. Build the shared inbox.
+10. Implement the AI services.
+11. Implement follow-up management.
+12. Build analytics and reporting.
+13. Add subscription and usage management.
+14. Add testing, documentation and deployment configuration.
+
+Do not create all pages as static placeholders.
+
+Prioritise functional vertical slices.
+
+If a feature cannot be completed because external credentials are missing, build its complete interface, backend integration boundary, validation, configuration and explicit setup instructions.
+
+Do not invent API responses.
+
+Do not hardcode fake campaign results into production analytics.
+
+Do not store credentials in frontend local storage.
+
+Do not use browser-side direct access to privileged database operations.
+
+Do not skip error handling.
+
+Do not replace real integrations with simulated behaviour without explicitly labelling it.
+
+Do not overcomplicate the initial architecture with unnecessary microservices.
+
+---
+
+# 27. FINAL EXPECTED DELIVERABLES
+
+At the end of the initial development phase, provide:
+
+1. A complete responsive web application.
+2. A working business registration and authentication system.
+3. Multi-tenant account architecture.
+4. Contact management.
+5. Campaign management.
+6. WhatsApp integration architecture.
+7. Message tracking and webhook handling.
+8. Shared WhatsApp inbox.
+9. AI marketing assistant.
+10. Follow-up manager.
+11. Analytics dashboard.
+12. Role-based permissions.
+13. Database schema.
+14. Database migrations.
+15. Seed data.
+16. Environment variable template.
+17. API documentation.
+18. Automated tests.
+19. Docker configuration.
+20. Deployment instructions.
+21. Meta integration setup instructions.
+22. Clear documentation of features that still require external approval or credentials.
+
+### FINAL PRODUCT STANDARD
+
+Build this as a serious commercial SaaS application.
+
+Prioritise:
+
+- Reliability.
+- Security.
+- Excellent user experience.
+- Real functionality.
+- Clean architecture.
+- Maintainability.
+- Scalability.
+- Accurate marketing analytics.
+- Official WhatsApp integration.
+- Useful AI intelligence.
+
+The finished product should feel like a mature combination of a modern CRM, WhatsApp marketing platform and AI-powered sales assistant.
+
+**Do not stop after generating a dashboard or visual prototype. Build the underlying application functionality and verify each completed module before moving to the next.**
